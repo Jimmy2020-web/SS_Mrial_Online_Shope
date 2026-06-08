@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order - SS Material Online Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="site-nav"></div>
+
+<!-- Page Header -->
+    <section class="page-header bg-light py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-2 font-size">অর্ডার করুন</p>
+                    <p class="text-muted">দ্রুত ও সহজ অর্ডার প্রক্রিয়া</p>
+                </div>
+                <div class="col-md-6">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-md-end mb-0">
+                            <li class="breadcrumb-item"><a href="index.html">হোম</a></li>
+                            <li class="breadcrumb-item active">অর্ডার</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Order Form -->
+                <div class="col-lg-8">
+                    <div class="order-form-container">
+                        <h3 class="mb-4">অর্ডার বিবরণ</h3>
+                        <form id="orderForm">
+                            <!-- Customer Information -->
+                            <div class="section-divider mb-4">
+                                <h5 class="mb-3">
+                                    <i class="fas fa-user-circle me-2 text-primary"></i>গ্রাহকের তথ্য
+                                </h5>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="customerName" class="form-label">পূর্ণ নাম <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="customerName" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+                                    <small class="text-danger d-none" id="customerNameError">অনুগ্রহ করে আপনার পূর্ণ নাম লিখুন</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="customerPhone" class="form-label">মোবাইল নম্বর <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="customerPhone" placeholder="আপনার ফোন নম্বর লিখুন" required>
+                                    <small class="text-danger d-none" id="customerPhoneError">অনুগ্রহ করে বৈধ ফোন নম্বর লিখুন</small>
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-12">
+                                    <label for="customerEmail" class="form-label">ইমেইল ঠিকানা</label>
+                                    <input type="email" class="form-control" id="customerEmail" placeholder="আপনার ইমেইল লিখুন (ঐচ্ছিক)">
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-12">
+                                    <label for="customerAddress" class="form-label">ডেলিভারি ঠিকানা <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="customerAddress" rows="3" placeholder="আপনার সম্পূর্ণ ডেলিভারি ঠিকানা লিখুন" required></textarea>
+                                    <small class="text-danger d-none" id="customerAddressError">অনুগ্রহ করে ডেলিভারি ঠিকানা লিখুন</small>
+                                </div>
+                            </div>
+
+                            <!-- Product Information -->
+                            <div class="section-divider mb-4">
+                                <h5 class="mb-3">
+                                    <i class="fas fa-box me-2 text-primary"></i>পণ্যের তথ্য
+                                </h5>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="productSelect" class="form-label">পণ্য নির্বাচন করুন <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="productSelect" required>
+                                        <option value="">-- একটি পণ্য নির্বাচন করুন --</option>
+                                    </select>
+                                    <small class="text-danger d-none" id="productError">অনুগ্রহ করে একটি পণ্য নির্বাচন করুন</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="productPrice" class="form-label">দাম (প্রতি একক)</label>
+                                    <input type="text" class="form-control" id="productPrice" placeholder="৳0.00" disabled>
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="quantity" class="form-label">পরিমাণ <span class="text-danger">*</span></label>
+                                    <div class="input-group">
+                                        <button class="btn btn-outline-secondary" type="button" id="decrementQty">
+                                            <i class="fas fa-minus"></i>
+                                        </button>
+                                        <input type="number" class="form-control text-center" id="quantity" value="1" min="1" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="incrementQty">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                    <small class="text-danger d-none" id="quantityError">অনুগ্রহ করে বৈধ পরিমাণ লিখুন</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="totalPrice" class="form-label">সর্বমোট দাম</label>
+                                    <input type="text" class="form-control" id="totalPrice" placeholder="৳0.00" disabled>
+                                </div>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="section-divider mb-4">
+                                <h5 class="mb-3">
+                                    <i class="fas fa-note-sticky me-2 text-primary"></i>অতিরিক্ত তথ্য
+                                </h5>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-12">
+                                    <label for="orderNotes" class="form-label">অর্ডার নোট (ঐচ্ছিক)</label>
+                                    <textarea class="form-control" id="orderNotes" rows="3" placeholder="যদি কোনো বিশেষ অনুরোধ বা নোট থাকে..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Terms & Conditions -->
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms">
+                                    আমি <a href="#" class="text-decoration-none">শর্তাবলী</a> মেনে নিচ্ছি
+                                </label>
+                                <small class="text-danger d-none d-block" id="termsError">অনুগ্রহ করে শর্তাবলী মেনে নিন</small>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-primary btn-lg w-100" id="submitOrderBtn">
+                                <i class="fas fa-paper-plane me-2"></i>অর্ডার করুন
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="col-lg-4">
+                    <div class="order-summary-card sticky-top" style="top: 100px;">
+                        <h5 class="mb-4">অর্ডার সারসংক্ষেপ</h5>
+
+                        <!-- Selected Product -->
+                        <div class="summary-item mb-3" id="summaryProduct" style="display:none;">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <p class="mb-1 fw-bold" id="summaryProductName"></p>
+                                    <small class="text-muted" id="summaryQuantityText"></small>
+                                </div>
+                                <p class="mb-0 fw-bold" id="summaryProductTotal">৳0.00</p>
+                            </div>
+                            <hr>
+                        </div>
+
+                        <!-- Calculations -->
+                        <div class="summary-calculations">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>উপযোগী মোট</span>
+                                <span id="summarySubtotal">৳0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>শিপিং</span>
+                                <span id="summaryShipping" class="text-success">৳150</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>কর</span>
+                                <span id="summaryTax">৳0.00</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-3">
+                                <strong>সর্বমোট</strong>
+                                <strong class="text-primary fs-5" id="summaryTotal">৳0.00</strong>
+                            </div>
+                        </div>
+
+                        <!-- Benefits -->
+                        <div class="benefits-list mt-4 pt-4 border-top">
+                            <div class="benefit-item mb-3 d-flex align-items-start">
+                                <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                                <div>
+                                    <strong class="d-block">ফ্রি শিপিং</strong>
+                                    <small class="text-muted">৳2050-এর বেশি অর্ডারে</small>
+                                </div>
+                            </div>
+                            <div class="benefit-item mb-3 d-flex align-items-start">
+                                <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                                <div>
+                                    <strong class="d-block">নিরাপদ পেমেন্ট</strong>
+                                    <small class="text-muted">১০০% নিরাপদ ও এনক্রিপ্টেড</small>
+                                </div>
+                            </div>
+                            <div class="benefit-item mb-0 d-flex align-items-start">
+                                <i class="fas fa-check-circle text-success me-3 mt-1"></i>
+                                <div>
+                                    <strong class="d-block">৩০ দিন রিটার্ন</strong>
+                                    <small class="text-muted">ঝামেলা ছাড়া ফেরত</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp Button -->
+                        <a href="https://wa.me/1234567890" class="btn btn-success w-100 mt-4" target="_blank">
+                            <i class="fab fa-whatsapp me-2"></i>হোয়াটসঅ্যাপে চ্যাট করুন
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center py-5">
+                    <div class="success-animation mb-4">
+                        <i class="fas fa-check-circle text-success" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="mb-3">অর্ডার সফলভাবে জমা হয়েছে!</h4>
+                    <p class="text-muted mb-4">আপনার অর্ডার গৃহীত হয়েছে এবং প্রক্রিয়াধীন।</p>
+                    <div class="alert alert-info">
+                        <strong>অর্ডার আইডি:</strong> <span id="orderIdDisplay" class="font-monospace"></span>
+                    </div>
+                    <p class="text-muted small mb-4">
+                        শীঘ্রই কনফার্মেশন মেসেজ পাবেন। রেফারেন্সের জন্য আপনার অর্ডার আইডি সংরক্ষণ করুন।
+                    </p>
+                    <button type="button" class="btn btn-primary" onclick="window.location.href='index.html'">
+                        কেনাকাটা চালিয়ে যান
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="site-footer"></div>
+
+<!-- Back to Top Button -->
+    <button id="backToTop" class="btn btn-primary btn-back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/order.js"></script>
+</body>
+</html>

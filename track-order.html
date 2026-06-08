@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order - SS Material Online Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="site-nav"></div>
+
+    <section class="page-header bg-light py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-2 font-size">আপনার অর্ডার ট্র্যাক করুন</p>
+                    <p class="text-muted">অর্ডার আইডি ও মোবাইল নম্বর দিয়ে আপনার অর্ডারের সর্বশেষ অবস্থা দেখুন।</p>
+                </div>
+                <div class="col-md-6">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-md-end mb-0">
+                            <li class="breadcrumb-item"><a href="index.html">হোম</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">অর্ডার ট্র্যাক</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-7">
+                    <div class="order-form-container p-4 shadow-sm rounded bg-white">
+                        <p class="fs-3 mb-4">অর্ডার ট্র্যাকিং</p>
+                        <form id="trackOrderForm">
+                            <div class="mb-3">
+                                <label for="trackOrderId" class="form-label">অর্ডার আইডি <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="trackOrderId" value="SS-20260602-" required>
+                                <small class="text-danger d-none" id="trackOrderIdError">অনুগ্রহ করে আপনার অর্ডার আইডি লিখুন।</small>
+                            </div>
+                            <div class="mb-3">
+                                <label for="trackPhone" class="form-label">মোবাইল নম্বর <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" id="trackPhone" placeholder="শূন্য [0] ছাড়া ফোন নম্বর লিখুন" required>
+                                <small class="text-danger d-none" id="trackPhoneError">অনুগ্রহ করে আপনার ফোন নম্বর লিখুন।</small>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg w-100">
+                                <i class="fas fa-search me-2"></i>অর্ডার খুঁজুন
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div id="trackResult" class="card shadow-sm d-none">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">অর্ডার বিবরণ</h5>
+                            <p class="text-muted small mb-3" id="resultSource"></p>
+                            <dl class="row mb-0">
+                                <dt class="col-5">অর্ডার আইডি</dt>
+                                <dd class="col-7" id="resultOrderId"></dd>
+                                <dt class="col-5">গ্রাহক</dt>
+                                <dd class="col-7 bangla" id="resultCustomerName"></dd>
+                                <dt class="col-5">ফোন</dt>
+                                <dd class="col-7" id="resultPhone"></dd>
+                                <dt class="col-5">পণ্য</dt>
+                                <dd class="col-7" id="resultProductName"></dd>
+                                <dt class="col-5">পরিমাণ</dt>
+                                <dd class="col-7" id="resultQuantity"></dd>
+                                <dt class="col-5">উপযোগী মোট</dt>
+                                <dd class="col-7" id="resultSubtotal"></dd>
+                                <dt class="col-5">ঢাকার বাইরে/শিপিং</dt>
+                                <dd class="col-7" id="resultShipping"></dd>
+                                <dt class="col-5">কর</dt>
+                                <dd class="col-7" id="resultTax"></dd>
+                                <dt class="col-5">সর্বমোট</dt>
+                                <dd class="col-7 fw-bold" id="resultTotalAmount"></dd>
+                                <dt class="col-5">অবস্থা</dt>
+                                <dd class="col-7 text-danger" id="resultStatus"></dd>
+                                <dt class="col-5">অর্ডার তারিখ</dt>
+                                <dd class="col-7" id="resultTimestamp"></dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <div id="trackMessage" class="alert alert-info d-none mt-4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <button id="backToTop" class="btn btn-primary btn-back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/track-order.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - SS Material Online Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="site-nav"></div>
+
+<!-- Page Header -->
+    <section class="page-header bg-light py-5">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">হোম</a></li>
+                    <li class="breadcrumb-item"><a href="products.html">পণ্যসমূহ</a></li>
+                    <li class="breadcrumb-item active" id="breadcrumbProduct">পণ্য</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Product Details -->
+    <div class="container py-5" id="productDetailsContainer">
+        <div class="row g-5">
+            <!-- Product Images -->
+            <div class="col-lg-6">
+                <div class="position-relative">
+                    <img id="mainImage" src="" alt="" class="img-fluid rounded product-image" style="cursor: zoom-in;">
+                    <div class="position-absolute top-0 end-0 m-3">
+                        <button class="btn btn-light btn-sm" id="shareBtn" title="Share Product">
+                            <i class="fas fa-share-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="thumbnailGallery" class="d-flex gap-2 mt-4">
+                    <!-- Thumbnails will be loaded here -->
+                </div>
+                <!-- Image Zoom Modal -->
+                <div class="modal fade" id="imageZoomModal" tabindex="-1">
+                    <div class="modal-dialog modal-fullscreen">
+                        <div class="modal-content bg-dark">
+                            <div class="modal-header">
+                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body d-flex align-items-center justify-content-center">
+                                <img id="zoomImage" src="" alt="" style="max-height: 90vh; max-width: 100%; object-fit: contain;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-lg-6">
+                <div class="product-info">
+                    <!-- Breadcrumb Navigation -->
+                    <div class="mb-3">
+                        <span class="badge bg-secondary" id="productCategory"></span>
+                    </div>
+
+                    <!-- Product Title -->
+                    <p id="productName" class="mb-3 product-title"></p>
+
+                    <!-- Rating & Reviews -->
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="text-warning me-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-muted">(১২৮ রিভিউ)</span>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="mb-4">
+                        <h2 class="text-primary mb-2">$<span id="productPrice"></span></h2>
+                        <p class="text-muted mb-0">সমস্ত করসহ</p>
+                    </div>
+
+                    <!-- Stock Status -->
+                    <div class="alert alert-info mb-4 d-flex align-items-center" id="stockStatus">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <span id="stockText"></span>
+                    </div>
+
+                    <!-- Description -->
+                    <p id="productDescription" class="text-muted mb-4"></p>
+
+                    <!-- Specifications -->
+                    <div class="mb-4">
+                        <h5 class="mb-3">স্পেসিফিকেশন</h5>
+                        <div id="specifications" class="specs-list">
+                            <!-- Specifications will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Quantity Selector -->
+                    <div class="mb-4">
+                        <label class="form-label">পরিমাণ</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <button class="btn btn-outline-secondary" id="decrementQty" type="button">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <input type="number" id="quantityInput" class="form-control text-center" value="1" min="1" style="max-width: 80px;">
+                            <button class="btn btn-outline-secondary" id="incrementQty" type="button">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <span class="text-muted ms-3"><span id="availableStock"></span>টি উপলব্ধ</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-grid gap-2 mb-4">
+                        <button class="btn btn-primary btn-lg" id="orderNowBtn">
+                            <i class="fas fa-shopping-bag me-2"></i>এখন অর্ডার করুন
+                        </button>
+                        <a href="https://wa.me/1234567890" class="btn btn-success" target="_blank">
+                            <i class="fab fa-whatsapp me-2"></i>হোয়াটসঅ্যাপের মাধ্যমে অর্ডার করুন
+                        </a>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="row g-3 border-top pt-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-truck text-primary me-3 fa-lg"></i>
+                                <div>
+                                    <small class="text-muted d-block">ফ্রি ডেলিভারি</small>
+                                    <strong>৳৫০-এর বেশি অর্ডারে</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-redo text-primary me-3 fa-lg"></i>
+                                <div>
+                                    <small class="text-muted d-block">সহজ রিটার্ন</small>
+                                    <strong>৩০ দিনের রিটার্ন নীতি</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs Section -->
+    <div class="container py-5 border-top">
+        <ul class="nav nav-tabs mb-4" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="descriptionTab" data-bs-toggle="tab" data-bs-target="#descriptionTabPane" type="button" role="tab">
+                    বিবরণ
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="specTab" data-bs-toggle="tab" data-bs-target="#specTabPane" type="button" role="tab">
+                    স্পেসিফিকেশন
+                </button>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="descriptionTabPane" role="tabpanel">
+                <p id="fullDescription"></p>
+            </div>
+            <div class="tab-pane fade" id="specTabPane" role="tabpanel">
+                <div id="fullSpecifications"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="section-header mb-5">
+                <h2 class="section-title">সম্পর্কিত পণ্য</h2>
+                <p class="section-subtitle">আপনি হয়তো এই পণ্যগুলোও পছন্দ করবেন</p>
+            </div>
+            <div id="relatedProducts" class="row g-4">
+                <!-- Related products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+<!-- Back to Top Button -->
+    <button id="backToTop" class="btn btn-primary btn-back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/product-view.js"></script>
+</body>
+</html>

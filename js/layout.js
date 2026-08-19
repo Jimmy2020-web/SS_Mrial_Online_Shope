@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
                             <a href="https://www.facebook.com/profile.php?id=61590306087437" class="text-secondary me-3"><i class="fab fa-facebook-f"></i></a>
                             <a href="#" class="text-secondary me-3"><i class="fab fa-twitter"></i></a>
                             <a href="#" class="text-secondary me-3"><i class="fab fa-instagram"></i></a>
-                            <a href="https://wa.me/1234567890" class="text-secondary"><i class="fab fa-whatsapp"></i></a>
+                            <a href="https://wa.me/01761293854" class="text-secondary"><i class="fab fa-whatsapp"></i></a>
                         </div>
                     </div>
                     <div class="col-md-3 mb-4">

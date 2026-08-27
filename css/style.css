@@ -368,6 +368,13 @@ p {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
+.category-card {
+    background: #1372d1;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
 
 .product-description {
     font-size: 0.9rem;
@@ -766,8 +773,8 @@ textarea {
 
 .footer a:hover,
 .footer a:focus {
-    color: var(--primary) !important;
-    text-decoration: underline;
+    color: var(--warning) !important;
+    text-decoration: None;
 }
 
 .social-links a {
@@ -782,7 +789,7 @@ textarea {
 }
 
 .social-links a:hover {
-    background-color: var(--primary);
+    background-color: var(--secondary);
     transform: translateY(-3px);
 }
 
